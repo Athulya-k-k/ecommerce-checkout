@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout Success</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: #28a745;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 50px;
+    }
+
+    h1 {
+      color: #28a745;
+      margin-bottom: 10px;
+    }
+
+    .order-id {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .details {
+      text-align: left;
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+
+    .details h2 {
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #333;
+      border-bottom: 2px solid #dee2e6;
+      padding-bottom: 8px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-weight: bold;
+      color: #555;
+    }
+
+    .detail-value {
+      color: #333;
+      text-align: right;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #0070f3;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #005ad1;
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="success-icon">✓</div>
+    <h1>Order Placed Successfully!</h1>
+    <p class="order-id">Order ID: #{{ checkout.id }}</p>
+    <p>Thank you for your order. Your checkout has been completed successfully.</p>
+
+    <div class="details">
+      <h2>Order Details</h2>
+      
+      <div class="detail-row">
+        <span class="detail-label">Full Name:</span>
+        <span class="detail-value">{{ checkout.full_name }}</span>
+      </div>
+      
+      <div class="detail-row">
+        <span class="detail-label">Email:</span>
+        <span class="detail-value">{{ checkout.email }}</span>
+      </div>
+      
+      <div class="detail-row">
+        <span class="detail-label">Mobile:</span>
+        <span class="detail-value">{{ checkout.country_code }} {{ checkout.mobile }}</span>
+      </div>
+    </div>
+
+    <div class="details">
+      <h2>Delivery Address</h2>
+      
+      <div class="detail-row">
+        <span class="detail-label">Building:</span>
+        <span class="detail-value">{{ checkout.building_number }}</span>
+      </div>
+      
+      <div class="detail-row">
+        <span class="detail-label">Street:</span>
+        <span class="detail-value">{{ checkout.street_name }}</span>
+      </div>
+      
+      <div class="detail-row">
+        <span class="detail-label">City:</span>
+        <span class="detail-value">{{ checkout.city }}</span>
+      </div>
+      
+      <div class="detail-row">
+        <span class="detail-label">State:</span>
+        <span class="detail-value">{{ checkout.state }}</span>
+      </div>
+      
+      <div class="detail-row">
+        <span class="detail-label">Country:</span>
+        <span class="detail-value">{{ checkout.country }}</span>
+      </div>
+      
+      <div class="detail-row">
+        <span class="detail-label">Pincode:</span>
+        <span class="detail-value">{{ checkout.pincode }}</span>
+      </div>
+    </div>
+
+    <div class="details">
+      <h2>Payment Information</h2>
+      
+      <div class="detail-row">
+        <span class="detail-label">Payment Method:</span>
+        <span class="detail-value">{{ checkout.get_payment_method_display }}</span>
+      </div>
+      
+      <div class="detail-row">
+        <span class="detail-label">Order Date:</span>
+        <span class="detail-value">{{ checkout.created_at|date:"F d, Y H:i" }}</span>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <a href="{% url 'checkout' %}" class="btn btn-primary">New Order</a>
+      <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+    </div>
+  </div>
+</body>
+</html>
